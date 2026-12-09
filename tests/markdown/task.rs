@@ -27,7 +27,9 @@ fn registers_and_normalizes_multiple_files_from_the_project_root() {
             .any(|task| task.name() == "markdown:normalize")
     );
     let help = registry.help(Some("markdown:normalize")).unwrap();
-    assert!(help.contains("paths..."));
+    // The help layout changed in bake 0.23, so check the parameter and its
+    // repeat marker rather than one format.
+    assert!(help.contains("paths") && help.contains("..."));
     assert!(help.contains("Markdown files, relative to the project root."));
     let mut context = registry.context(directory.path());
     let result = context
