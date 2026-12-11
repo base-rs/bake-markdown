@@ -5,8 +5,8 @@ use bake_markdown as _;
 use base_project as _;
 
 #[cfg(not(test))]
-fn main() -> bake::Result<()> {
-    bake::Registry::discover()?.run()
+fn main() -> std::process::ExitCode {
+    bake::main()
 }
 
 #[cfg(test)]
