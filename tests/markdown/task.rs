@@ -26,12 +26,15 @@ fn registers_and_normalizes_multiple_files_from_the_project_root() {
             .tasks()
             .any(|task| task.name() == "markdown:normalize")
     );
-    let help = registry.help(Some("markdown:normalize")).unwrap();
-    // The help layout changed in bake 0.23, so check the parameter and its
-    // repeat marker rather than one format.
-    assert!(help.contains("paths") && help.contains("..."));
-    assert!(help.contains("Markdown files, relative to the project root."));
     let mut context = registry.context(directory.path());
+    // The `help` task describes the task's parameters as data.
+    let help = context
+        .call("help", &["markdown:normalize"])
+        .unwrap()
+        .to_string();
+    assert!(help.contains(r#""name":"paths""#), "{help}");
+    assert!(help.contains(r#""repeated":true"#), "{help}");
+    assert!(help.contains("Markdown files, relative to the project root."));
     let result = context
         .call("markdown:normalize", &["first.md", "second.md"])
         .unwrap();
